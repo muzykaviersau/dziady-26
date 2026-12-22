@@ -233,7 +233,7 @@
         width: 450px;
       }
       .layout {
-        min-height: 820px;
+        min-height: max(820px, calc(100vh + 10px));
         display: flex;
         gap: 40px;
         max-width: 1400px;
@@ -940,14 +940,14 @@
       window.addEventListener("scroll", updateBrand);
 
       function updateBrand() {
-        const rect = trigger.getBoundingClientRect();
-
-        if (rect.top <= window.innerHeight) {
-          brand.classList.add("poem-ending");
-        } else {
-          brand.classList.remove("poem-ending");
-        }
-      }
+  if (window.scrollY > 0) {
+    brand.classList.add("poem-ending");
+  } else {
+    brand.classList.remove("poem-ending");
+  }
+}
+      window.addEventListener("resize", updateBrand);
+      updateBrand();
     </script>
   </body>
 </html>
