@@ -938,16 +938,29 @@
       const trigger = document.querySelector(".mv-trigger");
 
       window.addEventListener("scroll", updateBrand);
-
-      function updateBrand() {
-  if (window.scrollY > 0) {
-    brand.classList.add("poem-ending");
-  } else {
-    brand.classList.remove("poem-ending");
-  }
-}
+      
       window.addEventListener("resize", updateBrand);
-      updateBrand();
+      let lastScrollY = window.scrollY;
+
+function updateBrand() {
+  const currentY = window.scrollY;
+
+  if (window.innerWidth <= 900) {
+    // Мабільная версія
+    if (currentY > lastScrollY && currentY > 0) {
+      brand.classList.add("poem-ending");
+    } else if (currentY < lastScrollY) {
+      brand.classList.remove("poem-ending");
+    }
+  } else {
+    // ПК
+    if (currentY > 0) {
+      brand.classList.add("poem-ending");
+    }
+  }
+
+  lastScrollY = currentY;
+}
     </script>
   </body>
 </html>
